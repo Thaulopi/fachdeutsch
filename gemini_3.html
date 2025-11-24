@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fachdeutsch Online - Master German for Your Profession</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Google Font - Professional and modern -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- jQuery Library (Needed for the AJAX submission) -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script> 
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+        
+        /* Full-screen sections */
+        section {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 80px 0;
+        }
+        
+        /* Navbar styling */
+        .navbar {
+            background-color: rgba(255, 255, 255, 0.98) !important;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            padding: 1rem 0;
+        }
+        
+        .navbar-brand {
+            font-weight: 700;
+            font-size: 1.5rem;
+            color: #0066cc !important;
+        }
+        
+        .nav-link {
+            font-weight: 500;
+            color: #333 !important;
+            margin: 0 0.5rem;
+            transition: color 0.3s;
+        }
+        
+        .nav-link:hover {
+            color: #0066cc !important;
+        }
+        
+        /* Hero Section */
+        #hero {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-align: center;
+        }
+        
+        #hero h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+        }
+        
+        #hero p {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            font-weight: 300;
+        }
+        
+        .btn-hero {
+            background-color: white;
+            color: #667eea;
+            padding: 15px 40px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border: none;
+            border-radius: 50px;
+            transition: transform 0.3s, box-shadow 0.3s;
+            text-decoration: none;
+            display: inline-block;
+            cursor: pointer;
+        }
+        
+        .btn-hero:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            color: #667eea;
+        }
+        
+        /* Section headings */
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 3rem;
+            text-align: center;
+            color: #333;
+        }
+        
+        /* Services Section */
+        #services {
+            background-color: #f8f9fa;
+        }
+        
+        .service-card {
+            background: white;
+            border-radius: 15px;
+            padding: 2.5rem;
+            margin-bottom: 2rem;
+            transition: transform 0.3s, box-shadow 0.3s;
+            height: 100%;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+        }
+        
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+        }
+        
+        .service-icon {
+            font-size: 3rem;
+            color: #667eea;
+            margin-bottom: 1.5rem;
+        }
+        
+        .service-card h3 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: #333;
+        }
+        
+        /* About Section */
+        #about {
+            background-color: white;
+        }
+        
+        .about-content {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        
+        .value-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 8px 20px;
+            border-radius: 25px;
+            margin: 5px;
+            font-weight: 500;
+        }
+
+        /* NEW: Instructor/About Me Section */
+        #instructor {
+            background-color: #f0f4f8;
+        }
+
+        .instructor-img-container {
+            position: relative;
+            display: inline-block;
+        }
+
+        .instructor-img {
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 5px solid #fff;
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
+            margin-bottom: 2rem;
+        }
+
+        .instructor-bio h3 {
+            color: #667eea;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+        
+        /* Market Section */
+        #market {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+        }
+        
+        .market-stat {
+            text-align: center;
+            padding: 2rem;
+        }
+        
+        .market-stat h3 {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+        
+        /* Impact Section */
+        #impact {
+            background-color: #f8f9fa;
+        }
+        
+        .impact-box {
+            background: white;
+            border-left: 5px solid #667eea;
+            padding: 2rem;
+            border-radius: 10px;
+            margin-bottom: 2rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+        }
+        
+        /* Contact Section */
+        #contact {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        
+        .contact-info {
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+        }
+        
+        .contact-info i {
+            margin-right: 15px;
+            color: #ffd700;
+        }
+
+        /* Modal Customization */
+        .modal-content {
+            border-radius: 15px;
+            border: none;
+            overflow: hidden;
+        }
+        
+        .modal-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+        }
+
+        .modal-header .btn-close {
+            filter: invert(1) grayscale(100%) brightness(200%);
+        }
+
+        .modal-body {
+            padding: 2rem;
+        }
+        
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            #hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            #hero p {
+                font-size: 1.2rem;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            section {
+                min-height: auto;
+                padding: 60px 0;
+            }
+        }
+        
+        /* Smooth scrolling */
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        /* Navbar collapse fix for mobile */
+        @media (max-width: 991px) {
+            .navbar-collapse {
+                background-color: white;
+                padding: 1rem;
+                border-radius: 10px;
+                margin-top: 1rem;
+                box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-light fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="#hero">Fachdeutsch Online</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#hero">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#services">Services</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#about">About</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#instructor">Instructor</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#market">Why Us</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#impact">Social Impact</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#contact">Contact</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="hero">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-10 mx-auto">
+                    <h1>Master German for Your Profession</h1>
+                    <p>Specialized language training for technical, medical, and legal professionals</p>
+                    <a href="#services" class="btn btn-hero">Explore Our Programs</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services">
+        <div class="container">
+            <h2 class="section-title">Our Services</h2>
+            <div class="row">
+                <div class="col-md-6 col-lg-3">
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <h3>Small Group Courses</h3>
+                        <p>Ultra-small groups with maximum 3 participants for focused learning in Technical, Medical, or Legal German. 4-12 week programs with unbeatable teacher-student interaction.</p>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 col-lg-3">
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="fas fa-user-tie"></i>
+                        </div>
+                        <h3>One-on-One Training</h3>
+                        <p>Fully customized lessons tailored to your specific needs. Perfect for executives, professionals with irregular schedules, or exam preparation. Available in flexible hour packages.</p>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 col-lg-3">
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="fas fa-video"></i>
+                        </div>
+                        <h3>Premium Video Courses</h3>
+                        <p>Self-paced online courses on specialized topics like Medical History Taking, German Construction Standards, and Contract Law Vocabulary. Learn at your own pace, anytime, anywhere.</p>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 col-lg-3">
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="fas fa-heart"></i>
+                        </div>
+                        <h3>Pro Bono Program</h3>
+                        <p>Free training for refugees with professional backgrounds in medicine, engineering, or law. We're committed to helping qualified professionals rebuild their careers in German-speaking countries.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about">
+        <div class="container">
+            <h2 class="section-title">About Fachdeutsch Online</h2>
+            <div class="about-content">
+                <div class="row">
+                    <div class="col-lg-12">
+                        <h3 class="text-center mb-4" style="color: #667eea; font-size: 1.8rem;">Our Mission</h3>
+                        <p class="lead text-center mb-5">
+                            To empower technical, medical, and legal professionals to achieve fluency and confidence in their specific German working environments through personalized, high-quality, and accessible online education.
+                        </p>
+                        
+                        <h3 class="text-center mb-4" style="color: #667eea; font-size: 1.8rem;">Our Core Values</h3>
+                        <div class="text-center mb-4">
+                            <span class="value-badge"><i class="fas fa-award"></i> Quality & Expertise</span>
+                            <span class="value-badge"><i class="fas fa-user-check"></i> Personalization</span>
+                            <span class="value-badge"><i class="fas fa-globe"></i> Accessibility</span>
+                            <span class="value-badge"><i class="fas fa-hands-helping"></i> Social Impact</span>
+                        </div>
+                        
+                        <p class="lead text-center mt-5">
+                            Our vision is to become the leading global provider of specialized German language training, recognized for excellence, innovation, and social impact.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- NEW: About Me / Instructor Section -->
+    <section id="instructor">
+        <div class="container">
+            <h2 class="section-title">Meet Your Instructor</h2>
+            <div class="row align-items-center">
+                <div class="col-lg-5 text-center mb-4 mb-lg-0">
+                    <div class="instructor-img-container">
+                        <!-- Placeholder for instructor image -->
+                        <img src="https://via.placeholder.com/300x300?text=Instructor" alt="Lead Instructor" class="instructor-img">
+                    </div>
+                </div>
+                <div class="col-lg-7 instructor-bio">
+                    <h3>Dr. Hanna Mueller</h3>
+                    <p class="text-muted mb-3"><em>Head of Technical & Medical German Training</em></p>
+                    <p class="lead mb-4">
+                        "Learning a language is not just about vocabulary—it's about understanding the culture of your profession."
+                    </p>
+                    <p>
+                        With over 15 years of experience in German linguistics and professional training, Dr. Mueller specializes in bridging the gap between academic German and the real-world language used in German hospitals, engineering firms, and legal courts.
+                    </p>
+                    <p>
+                        Having taught at prestigious universities and corporate boardrooms across Germany, she founded Fachdeutsch Online to bring elite-level professional language coaching to a global audience. When she isn't teaching, she volunteers her time helping skilled refugees integrate into the German workforce.
+                    </p>
+                    <div class="mt-4">
+                        <a href="#contact" class="btn btn-outline-primary rounded-pill px-4">Work with Dr. Mueller</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Market/Why Choose Us Section -->
+    <section id="market">
+        <div class="container">
+            <h2 class="section-title" style="color: white;">Why Choose Fachdeutsch Online?</h2>
+            <div class="row">
+                <div class="col-md-4">
+                    <div class="market-stat">
+                        <h3><i class="fas fa-users"></i> Max 3</h3>
+                        <p class="lead">Students per group for unparalleled personal attention</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="market-stat">
+                        <h3><i class="fas fa-briefcase"></i> 3 Fields</h3>
+                        <p class="lead">Deep specialization in Technical, Medical, and Legal German</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="market-stat">
+                        <h3><i class="fas fa-chalkboard-teacher"></i> Experts</h3>
+                        <p class="lead">Instructors who understand both language and professional context</p>
+                    </div>
+                </div>
+            </div>
+            <div class="row mt-5">
+                <div class="col-lg-10 mx-auto">
+                    <div class="text-center">
+                        <h4 class="mb-4">Addressing a Critical Market Need</h4>
+                        <p class="lead">
+                            Germany faces a well-documented shortage of skilled workers in medical and STEM fields, leading to active international recruitment. These professionals need more than general German—they need Fachsprache (specialist language) to be effective and safe in their jobs.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Social Impact Section -->
+    <section id="impact">
+        <div class="container">
+            <h2 class="section-title">Our Commitment to Social Impact</h2>
+            <div class="row">
+                <div class="col-lg-10 mx-auto">
+                    <div class="impact-box">
+                        <h3 style="color: #667eea;"><i class="fas fa-hands-helping"></i> Pro Bono Training for Refugees</h3>
+                        <p class="lead">
+                            Social responsibility is not an afterthought—it's a core part of our identity. We dedicate 2-4 teaching hours per week exclusively for pro bono students.
+                        </p>
+                    </div>
+                    
+                    <div class="row mt-4">
+                        <div class="col-md-6">
+                            <div class="impact-box">
+                                <h4 style="color: #667eea;">Who Qualifies?</h4>
+                                <p>Refugees with verifiable professional experience or education in medicine, engineering, or law who are seeking to rebuild their careers in German-speaking countries.</p>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="impact-box">
+                                <h4 style="color: #667eea;">Our Partners</h4>
+                                <p>We work closely with refugee support organizations like Caritas and local Flüchtlingsrat to identify eligible candidates and track their progress toward professional reintegration.</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="text-center mt-5">
+                        <p class="lead" style="font-style: italic;">
+                            "Their success stories are our most powerful testimonials and the heart of why we do this work."
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+        <div class="container">
+            <h2 class="section-title" style="color: white;">Get Started Today</h2>
+            <div class="row">
+                <div class="col-lg-8 mx-auto text-center">
+                    <p class="lead mb-5">
+                        Ready to master German for your profession? Whether you're a doctor preparing for licensure exams, an engineer relocating to Germany, or a lawyer navigating German contract law, we're here to help.
+                    </p>
+                    
+                    <div class="contact-info">
+                        <p><i class="fas fa-envelope"></i> info@fachdeutsch-online.com</p>
+                        <p><i class="fas fa-phone"></i> +49 (0) XXX XXX XXXX</p>
+                        <p><i class="fas fa-calendar-check"></i> Schedule a free consultation to discuss your learning goals</p>
+                    </div>
+                    
+                    <div class="mt-5">
+                        <!-- Button now triggers the Modal -->
+                        <button type="button" class="btn btn-hero btn-lg" data-bs-toggle="modal" data-bs-target="#contactModal">
+                            Contact Us Now
+                        </button>
+                    </div>
+                    
+                    <div class="mt-5">
+                        <h4>Follow Us</h4>
+                        <div class="mt-3">
+                            <a href="#" class="text-white mx-3" style="font-size: 2rem;"><i class="fab fa-linkedin"></i></a>
+                            <a href="#" class="text-white mx-3" style="font-size: 2rem;"><i class="fab fa-facebook"></i></a>
+                            <a href="#" class="text-white mx-3" style="font-size: 2rem;"><i class="fab fa-instagram"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white text-center py-4">
+        <div class="container">
+            <p class="mb-0">&copy; 2024 Fachdeutsch Online. All rights reserved. | Empowering professionals through specialized German language education.</p>
+        </div>
+    </footer>
+
+    <!-- CONTACT POP-UP MODAL -->
+    <div class="modal fade" id="contactModal" tabindex="-1" aria-labelledby="contactModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="contactModalLabel">Contact Fachdeutsch Online</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                
+                <!-- NOTE: You MUST change YOUR_EMAIL@example.com to dozent.ma@gmail.com for this to work. -->
+                <!-- The form uses FormSubmit.co, a free static form service. -->
+                <form id="contactForm" action="https://formsubmit.co/YOUR_EMAIL@example.com" method="POST">
+                    <div class="modal-body">
+                        <div id="formAlert" class="alert d-none" role="alert"></div>
+                        
+                        <!-- HONEYPOT FIELD (Static site spam prevention) -->
+                        <!-- Do not delete this field. Bots fill it out, humans don't see it. -->
+                        <input type="text" name="_honeypot" style="display:none;" tabindex="-1" autocomplete="off">
+                        
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label for="modalName" class="form-label">Full Name</label>
+                                <input type="text" class="form-control" id="modalName" name="Name" placeholder="Your name" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="modalEmail" class="form-label">Email Address</label>
+                                <input type="email" class="form-control" id="modalEmail" name="Email" placeholder="name@example.com" required>
+                            </div>
+                            <div class="col-12">
+                                <label for="modalProfession" class="form-label">Profession / Area of Interest</label>
+                                <select class="form-select" id="modalProfession" name="Profession">
+                                    <option selected value="General">Choose...</option>
+                                    <option value="Medical">Medical German</option>
+                                    <option value="Technical">Technical/Engineering German</option>
+                                    <option value="Legal">Legal German</option>
+                                    <option value="General">General Inquiry</option>
+                                    <option value="ProBono">Pro Bono Application</option>
+                                </select>
+                            </div>
+                            <div class="col-12">
+                                <label for="modalMessage" class="form-label">Message</label>
+                                <textarea class="form-control" id="modalMessage" name="Message" rows="4" placeholder="How can we help you?" required></textarea>
+                            </div>
+                            
+                            <!-- Hidden field to redirect user after submission (optional, but recommended) -->
+                            <!-- Change the value to your desired URL (e.g., /thank-you.html) -->
+                            <input type="hidden" name="_next" value="https://fachdeutsch-online.com/thank-you">
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                        <button type="submit" class="btn btn-primary" style="background: #667eea; border: none;">Send Message</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap 5 JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Custom scripts (now using jQuery) -->
+    <script>
+        // Close navbar when clicking on a nav link (mobile)
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', function() {
+                const navbarCollapse = document.querySelector('.navbar-collapse');
+                if (navbarCollapse.classList.contains('show')) {
+                    const bsCollapse = new bootstrap.Collapse(navbarCollapse, {
+                        toggle: false
+                    });
+                    bsCollapse.hide();
+                }
+            });
+        });
+
+        // Handle Form Submission using jQuery AJAX to static form service
+        $('#contactForm').on('submit', function(e) {
+            e.preventDefault();
+            
+            const form = $(this);
+            const alertBox = $('#formAlert');
+            const submitBtn = form.find('button[type="submit"]');
+            
+            // Disable button to prevent double submit
+            submitBtn.prop('disabled', true).html('<i class="fas fa-spinner fa-spin"></i> Sending...');
+
+            // Submit the form using jQuery AJAX
+            $.ajax({
+                url: form.attr('action'),
+                method: 'POST',
+                data: form.serialize(),
+                // Setting dataType: 'json' can cause issues with FormSubmit's redirect, 
+                // but we keep the submission via AJAX to handle the success message locally.
+                
+                success: function(data, textStatus, xhr) {
+                    // For services like FormSubmit, a successful AJAX call often means the data was sent, 
+                    // and we handle the user notification here since we prevent the page redirect.
+                    alertBox.removeClass('d-none alert-danger').addClass('alert-success').text("Success! Your message has been submitted.");
+                    form.trigger('reset'); // Clear form inputs
+                    
+                    // Manually close the modal after success
+                    setTimeout(() => {
+                        $('#contactModal').modal('hide'); 
+                    }, 2500); 
+                },
+                error: function(jqXHR, textStatus, errorThrown) {
+                    // A proper error message if the AJAX call genuinely fails (e.g., network issue)
+                    alertBox.removeClass('d-none alert-success').addClass('alert-danger').text("An error occurred during submission. Please check your network and try again.");
+                }
+            })
+            .always(() => {
+                // Re-enable the button
+                submitBtn.prop('disabled', false).text('Send Message');
+            });
+        });
+    </script>
+</body>
+</html>
